@@ -7,6 +7,30 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xFFF7F9F8),
+      bottomNavigationBar: BottomNavigationBar(
+  type: BottomNavigationBarType.fixed,
+  backgroundColor: Colors.white,
+  selectedItemColor: Color(0xFF18796E),
+  unselectedItemColor: Colors.grey,
+  items: [
+    BottomNavigationBarItem(
+      icon: Icon(Icons.home),
+      label: 'Accueil',
+    ),
+    BottomNavigationBarItem(
+      icon: Icon(Icons.search),
+      label: 'Recherche',
+    ),
+    BottomNavigationBarItem(
+      icon: Icon(Icons.add_circle),
+      label: 'Publier',
+    ),
+    BottomNavigationBarItem(
+      icon: Icon(Icons.favorite),
+      label: 'Favoris',
+    ),
+  ],
+),
       appBar: AppBar(
         title: Text('Retrouve Tout'),
         backgroundColor: Color(0xFFF7F9F8),
