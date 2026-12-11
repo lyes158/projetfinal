@@ -46,6 +46,27 @@ class HomePage extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
+    SizedBox(height: 10),
+
+Card(
+  color: Colors.white,
+  child: ListTile(
+    leading: Icon(Icons.phone_android, size: 35),
+    title: Text('Téléphone Samsung'),
+    subtitle: Text('Perdu - Collège Boréal'),
+    trailing: Icon(Icons.arrow_forward_ios),
+  ),
+),
+
+Card(
+  color: Colors.white,
+  child: ListTile(
+    leading: Icon(Icons.vpn_key, size: 35),
+    title: Text('Clés'),
+    subtitle: Text('Retrouvé - Bibliothèque'),
+    trailing: Icon(Icons.arrow_forward_ios),
+  ),
+),        
           ],
         ),
       ),
