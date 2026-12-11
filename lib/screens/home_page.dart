@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'search_page.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -12,6 +12,16 @@ class HomePage extends StatelessWidget {
   backgroundColor: Colors.white,
   selectedItemColor: Color(0xFF18796E),
   unselectedItemColor: Colors.grey,
+  onTap: (index) {
+  if (index == 1) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SearchPage(),
+      ),
+    );
+  }
+},
   items: [
     BottomNavigationBarItem(
       icon: Icon(Icons.home),
