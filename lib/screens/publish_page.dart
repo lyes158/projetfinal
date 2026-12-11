@@ -9,6 +9,43 @@ class _PublishPageState extends State<PublishPage> {
   String categorie = 'Électronique';
   String statut = 'Perdu';
 
+  // Les contrôleurs des champs
+  TextEditingController nomController = TextEditingController();
+  TextEditingController descriptionController = TextEditingController();
+  TextEditingController lieuController = TextEditingController();
+  TextEditingController dateController = TextEditingController();
+
+  // Vérification des champs
+  void verifier() {
+    if (nomController.text.trim().isEmpty ||
+        descriptionController.text.trim().isEmpty ||
+        lieuController.text.trim().isEmpty ||
+        dateController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Veuillez remplir tous les champs'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Tous les champs sont remplis'),
+          backgroundColor: Colors.green,
+        ),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    nomController.dispose();
+    descriptionController.dispose();
+    lieuController.dispose();
+    dateController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -20,6 +57,7 @@ class _PublishPageState extends State<PublishPage> {
         padding: EdgeInsets.all(16),
         children: [
           TextField(
+            controller: nomController,
             decoration: InputDecoration(
               labelText: 'Nom de l’objet',
               border: OutlineInputBorder(),
@@ -29,6 +67,7 @@ class _PublishPageState extends State<PublishPage> {
           SizedBox(height: 15),
 
           TextField(
+            controller: descriptionController,
             decoration: InputDecoration(
               labelText: 'Description',
               border: OutlineInputBorder(),
@@ -38,7 +77,6 @@ class _PublishPageState extends State<PublishPage> {
 
           SizedBox(height: 15),
 
-          // Choix de la catégorie
           DropdownButtonFormField<String>(
             value: categorie,
             decoration: InputDecoration(
@@ -76,7 +114,6 @@ class _PublishPageState extends State<PublishPage> {
 
           SizedBox(height: 15),
 
-          // Choix du statut
           DropdownButtonFormField<String>(
             value: statut,
             decoration: InputDecoration(
@@ -103,6 +140,7 @@ class _PublishPageState extends State<PublishPage> {
           SizedBox(height: 15),
 
           TextField(
+            controller: lieuController,
             decoration: InputDecoration(
               labelText: 'Lieu',
               border: OutlineInputBorder(),
@@ -112,6 +150,7 @@ class _PublishPageState extends State<PublishPage> {
           SizedBox(height: 15),
 
           TextField(
+            controller: dateController,
             decoration: InputDecoration(
               labelText: 'Date',
               border: OutlineInputBorder(),
@@ -125,7 +164,7 @@ class _PublishPageState extends State<PublishPage> {
               backgroundColor: Color(0xFF18796E),
               foregroundColor: Colors.white,
             ),
-            onPressed: () {},
+            onPressed: verifier,
             child: Text('Publier'),
           ),
         ],
