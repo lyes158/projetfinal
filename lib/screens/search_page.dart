@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/objets_data.dart';
-
+import 'detail_page.dart';
 class SearchPage extends StatefulWidget {
   final String categorie;
 
@@ -46,8 +46,17 @@ class _SearchPageState extends State<SearchPage> {
               Card(
                 child: ListTile(
                   title: Text(objet.nom),
-                  subtitle: Text(objet.statut + ' - ' + objet.lieu),
-                ),
+  subtitle: Text(objet.statut + ' - ' + objet.lieu),
+  trailing: Icon(Icons.arrow_forward_ios),
+
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailPage(objet: objet),
+      ),
+    );
+  },),
               ),
         ],
       ),
