@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'search_page.dart';
 import 'categories_page.dart';
+import 'publish_page.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -19,6 +20,15 @@ class HomePage extends StatelessWidget {
       context,
       MaterialPageRoute(
         builder: (context) => SearchPage(),
+      ),
+    );
+  }
+
+  if (index == 2) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => PublishPage(),
       ),
     );
   }
