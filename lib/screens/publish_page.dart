@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 
-class PublishPage extends StatelessWidget {
+class PublishPage extends StatefulWidget {
+  @override
+  State<PublishPage> createState() => _PublishPageState();
+}
+
+class _PublishPageState extends State<PublishPage> {
+  String categorie = 'Électronique';
+  String statut = 'Perdu';
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,6 +34,70 @@ class PublishPage extends StatelessWidget {
               border: OutlineInputBorder(),
             ),
             maxLines: 3,
+          ),
+
+          SizedBox(height: 15),
+
+          // Choix de la catégorie
+          DropdownButtonFormField<String>(
+            value: categorie,
+            decoration: InputDecoration(
+              labelText: 'Catégorie',
+              border: OutlineInputBorder(),
+            ),
+            items: [
+              DropdownMenuItem(
+                value: 'Électronique',
+                child: Text('Électronique'),
+              ),
+              DropdownMenuItem(
+                value: 'Clés',
+                child: Text('Clés'),
+              ),
+              DropdownMenuItem(
+                value: 'Sacs',
+                child: Text('Sacs'),
+              ),
+              DropdownMenuItem(
+                value: 'Documents',
+                child: Text('Documents'),
+              ),
+              DropdownMenuItem(
+                value: 'Autres',
+                child: Text('Autres'),
+              ),
+            ],
+            onChanged: (value) {
+              setState(() {
+                categorie = value!;
+              });
+            },
+          ),
+
+          SizedBox(height: 15),
+
+          // Choix du statut
+          DropdownButtonFormField<String>(
+            value: statut,
+            decoration: InputDecoration(
+              labelText: 'Statut',
+              border: OutlineInputBorder(),
+            ),
+            items: [
+              DropdownMenuItem(
+                value: 'Perdu',
+                child: Text('Perdu'),
+              ),
+              DropdownMenuItem(
+                value: 'Retrouvé',
+                child: Text('Retrouvé'),
+              ),
+            ],
+            onChanged: (value) {
+              setState(() {
+                statut = value!;
+              });
+            },
           ),
 
           SizedBox(height: 15),
