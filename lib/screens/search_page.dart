@@ -1,6 +1,20 @@
 import 'package:flutter/material.dart';
 
-class SearchPage extends StatelessWidget {
+class SearchPage extends StatefulWidget {
+  @override
+  State<SearchPage> createState() => _SearchPageState();
+}
+
+class _SearchPageState extends State<SearchPage> {
+  List<String> objets = [
+    'Téléphone Samsung',
+    'Clés',
+    'Sac à dos',
+    'Portefeuille',
+  ];
+
+  String recherche = '';
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -14,27 +28,29 @@ class SearchPage extends StatelessWidget {
         child: Column(
           children: [
             TextField(
+              onChanged: (value) {
+                setState(() {
+                  recherche = value;
+                });
+              },
               decoration: InputDecoration(
                 hintText: 'Rechercher un objet...',
                 prefixIcon: Icon(Icons.search),
                 border: OutlineInputBorder(),
               ),
             ),
+
             SizedBox(height: 20),
-            Card(
-              child: ListTile(
-                leading: Icon(Icons.phone_android),
-                title: Text('Téléphone Samsung'),
-                subtitle: Text('Perdu - Collège Boréal'),
-              ),
-            ),
-            Card(
-              child: ListTile(
-                leading: Icon(Icons.vpn_key),
-                title: Text('Clés'),
-                subtitle: Text('Retrouvé - Bibliothèque'),
-              ),
-            ),
+
+            for (String objet in objets)
+              if (objet.toLowerCase().contains(
+                  recherche.toLowerCase()))
+                Card(
+                  child: ListTile(
+                    leading: Icon(Icons.inventory_2),
+                    title: Text(objet),
+                  ),
+                ),
           ],
         ),
       ),
