@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/objet.dart';
+import '../services/objets_data.dart';
 
 class DetailPage extends StatefulWidget {
   final Objet objet;
@@ -80,11 +81,53 @@ class _DetailPageState extends State<DetailPage> {
           ],
         );
       },
-    ).then((value) {
-      nomController.dispose();
-      descriptionController.dispose();
-      lieuController.dispose();
-    });
+    );
+  }
+
+  // Fonction pour supprimer un objet
+  void supprimer() {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: Text('Supprimer l’annonce'),
+          content: Text(
+            'Voulez-vous vraiment supprimer cet objet ?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+              },
+              child: Text('Annuler'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                // Supprimer l'objet de la liste
+                objets.remove(widget.objet);
+
+                // Fermer la fenêtre de confirmation
+                Navigator.pop(dialogContext);
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Annonce supprimée'),
+                  ),
+                );
+
+                // Retour à la page précédente
+                Navigator.pop(context);
+              },
+              child: Text('Supprimer'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -150,6 +193,18 @@ class _DetailPageState extends State<DetailPage> {
             ),
             onPressed: modifier,
             child: Text('Modifier'),
+          ),
+
+          SizedBox(height: 10),
+
+          // Bouton de suppression
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: supprimer,
+            child: Text('Supprimer'),
           ),
         ],
       ),
