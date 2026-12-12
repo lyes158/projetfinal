@@ -1,10 +1,91 @@
 import 'package:flutter/material.dart';
 import '../models/objet.dart';
 
-class DetailPage extends StatelessWidget {
+class DetailPage extends StatefulWidget {
   final Objet objet;
 
   DetailPage({required this.objet});
+
+  @override
+  State<DetailPage> createState() => _DetailPageState();
+}
+
+class _DetailPageState extends State<DetailPage> {
+
+  // Fonction pour modifier un objet
+  void modifier() {
+    TextEditingController nomController =
+        TextEditingController(text: widget.objet.nom);
+
+    TextEditingController descriptionController =
+        TextEditingController(text: widget.objet.description);
+
+    TextEditingController lieuController =
+        TextEditingController(text: widget.objet.lieu);
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text('Modifier l’annonce'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: nomController,
+                  decoration: InputDecoration(
+                    labelText: 'Nom',
+                  ),
+                ),
+                TextField(
+                  controller: descriptionController,
+                  decoration: InputDecoration(
+                    labelText: 'Description',
+                  ),
+                ),
+                TextField(
+                  controller: lieuController,
+                  decoration: InputDecoration(
+                    labelText: 'Lieu',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text('Annuler'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                if (nomController.text.trim().isNotEmpty &&
+                    descriptionController.text.trim().isNotEmpty &&
+                    lieuController.text.trim().isNotEmpty) {
+                  setState(() {
+                    widget.objet.nom = nomController.text;
+                    widget.objet.description =
+                        descriptionController.text;
+                    widget.objet.lieu = lieuController.text;
+                  });
+
+                  Navigator.pop(context);
+                }
+              },
+              child: Text('Enregistrer'),
+            ),
+          ],
+        );
+      },
+    ).then((value) {
+      nomController.dispose();
+      descriptionController.dispose();
+      lieuController.dispose();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -13,56 +94,64 @@ class DetailPage extends StatelessWidget {
       appBar: AppBar(
         title: Text('Détails de l’objet'),
       ),
-      body: Padding(
+      body: ListView(
         padding: EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Icon(
-                Icons.inventory_2,
-                size: 100,
-                color: Color(0xFF18796E),
-              ),
+        children: [
+          Center(
+            child: Icon(
+              Icons.inventory_2,
+              size: 100,
+              color: Color(0xFF18796E),
             ),
+          ),
 
-            SizedBox(height: 20),
+          SizedBox(height: 20),
 
-            Text(
-              objet.nom,
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+          Text(
+            widget.objet.nom,
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
             ),
+          ),
 
-            SizedBox(height: 20),
+          SizedBox(height: 20),
 
-            Text('Statut : ${objet.statut}'),
-            SizedBox(height: 10),
+          Text('Statut : ${widget.objet.statut}'),
+          SizedBox(height: 10),
 
-            Text('Catégorie : ${objet.categorie}'),
-            SizedBox(height: 10),
+          Text('Catégorie : ${widget.objet.categorie}'),
+          SizedBox(height: 10),
 
-            Text('Lieu : ${objet.lieu}'),
-            SizedBox(height: 10),
+          Text('Lieu : ${widget.objet.lieu}'),
+          SizedBox(height: 10),
 
-            Text('Date : ${objet.date}'),
-            SizedBox(height: 20),
+          Text('Date : ${widget.objet.date}'),
+          SizedBox(height: 20),
 
-            Text(
-              'Description',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+          Text(
+            'Description',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
             ),
+          ),
 
-            SizedBox(height: 10),
+          SizedBox(height: 10),
 
-            Text(objet.description),
-          ],
-        ),
+          Text(widget.objet.description),
+
+          SizedBox(height: 25),
+
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Color(0xFF18796E),
+              foregroundColor: Colors.white,
+            ),
+            onPressed: modifier,
+            child: Text('Modifier'),
+          ),
+        ],
       ),
     );
   }
