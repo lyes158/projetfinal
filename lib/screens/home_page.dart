@@ -12,8 +12,19 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
+  String recherche = '';
+
   @override
   Widget build(BuildContext context) {
+
+    // Filtrer les objets selon la recherche
+    var resultats = objets.reversed.where((objet) {
+      return objet.nom.toLowerCase().contains(
+        recherche.toLowerCase(),
+      );
+    }).toList();
+
     return Scaffold(
       backgroundColor: Color(0xFFF7F9F8),
 
@@ -24,8 +35,13 @@ class _HomePageState extends State<HomePage> {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          // Barre de recherche
+          // Barre de recherche fonctionnelle
           TextField(
+            onChanged: (value) {
+              setState(() {
+                recherche = value;
+              });
+            },
             decoration: InputDecoration(
               hintText: 'Rechercher un objet...',
               prefixIcon: Icon(Icons.search),
@@ -75,7 +91,9 @@ class _HomePageState extends State<HomePage> {
           SizedBox(height: 20),
 
           Text(
-            'Annonces récentes',
+            recherche.isEmpty
+                ? 'Annonces récentes'
+                : 'Résultats de recherche',
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -84,14 +102,14 @@ class _HomePageState extends State<HomePage> {
 
           SizedBox(height: 10),
 
-          // Message si la liste est vide
-          if (objets.isEmpty)
+          // Message si aucun résultat
+          if (resultats.isEmpty)
             Center(
-              child: Text('Aucune annonce disponible'),
+              child: Text('Aucun objet trouvé'),
             ),
 
-          // Affichage dynamique des annonces
-          for (var objet in objets.reversed)
+          // Affichage des résultats
+          for (var objet in resultats)
             Card(
               color: Colors.white,
               child: ListTile(
