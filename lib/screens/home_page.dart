@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
+import '../services/objets_data.dart';
 import 'search_page.dart';
 import 'categories_page.dart';
 import 'publish_page.dart';
 import 'favorites_page.dart';
+import 'detail_page.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -14,90 +21,109 @@ class HomePage extends StatelessWidget {
         title: Text('Retrouve Tout'),
       ),
 
-      body: Padding(
+      body: ListView(
         padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Barre de recherche
-            TextField(
-              decoration: InputDecoration(
-                hintText: 'Rechercher un objet...',
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
-              ),
+        children: [
+          // Barre de recherche
+          TextField(
+            decoration: InputDecoration(
+              hintText: 'Rechercher un objet...',
+              prefixIcon: Icon(Icons.search),
+              border: OutlineInputBorder(),
             ),
+          ),
 
-            SizedBox(height: 20),
+          SizedBox(height: 20),
 
-            // Bannière
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Color(0xFF18796E),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                'Vous avez perdu un objet ?',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+          // Bannière
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Color(0xFF18796E),
+              borderRadius: BorderRadius.circular(12),
             ),
-
-            SizedBox(height: 20),
-
-            // Bouton catégories
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => CategoriesPage(),
-                  ),
-                );
-              },
-              child: Text('Voir les catégories'),
-            ),
-
-            SizedBox(height: 20),
-
-            Text(
-              'Annonces récentes',
+            child: Text(
+              'Vous avez perdu un objet ?',
               style: TextStyle(
+                color: Colors.white,
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
+          ),
 
-            SizedBox(height: 10),
+          SizedBox(height: 20),
 
-            Card(
-              child: ListTile(
-                leading: Icon(
-                  Icons.phone_android,
-                  color: Color(0xFF18796E),
+          // Bouton catégories
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => CategoriesPage(),
                 ),
-                title: Text('Téléphone Samsung'),
-                subtitle: Text('Perdu - Collège Boréal'),
-              ),
+              ).then((value) {
+                if (mounted) {
+                  setState(() {});
+                }
+              });
+            },
+            child: Text('Voir les catégories'),
+          ),
+
+          SizedBox(height: 20),
+
+          Text(
+            'Annonces récentes',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          SizedBox(height: 10),
+
+          // Message si la liste est vide
+          if (objets.isEmpty)
+            Center(
+              child: Text('Aucune annonce disponible'),
             ),
 
+          // Affichage dynamique des annonces
+          for (var objet in objets.reversed)
             Card(
+              color: Colors.white,
               child: ListTile(
                 leading: Icon(
-                  Icons.key,
+                  Icons.inventory_2,
                   color: Color(0xFF18796E),
                 ),
-                title: Text('Clés'),
-                subtitle: Text('Retrouvé - Bibliothèque'),
+
+                title: Text(objet.nom),
+
+                subtitle: Text(
+                  objet.statut + ' - ' + objet.lieu,
+                ),
+
+                trailing: Icon(Icons.arrow_forward_ios),
+
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          DetailPage(objet: objet),
+                    ),
+                  ).then((value) {
+                    if (mounted) {
+                      setState(() {});
+                    }
+                  });
+                },
               ),
             ),
-          ],
-        ),
+        ],
       ),
 
       // Menu de navigation
@@ -114,7 +140,11 @@ class HomePage extends StatelessWidget {
               MaterialPageRoute(
                 builder: (context) => SearchPage(),
               ),
-            );
+            ).then((value) {
+              if (mounted) {
+                setState(() {});
+              }
+            });
           }
 
           if (index == 2) {
@@ -123,17 +153,24 @@ class HomePage extends StatelessWidget {
               MaterialPageRoute(
                 builder: (context) => PublishPage(),
               ),
-            );
+            ).then((value) {
+              if (mounted) {
+                setState(() {});
+              }
+            });
           }
 
-          // Navigation vers les favoris
           if (index == 3) {
             Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (context) => FavoritesPage(),
               ),
-            );
+            ).then((value) {
+              if (mounted) {
+                setState(() {});
+              }
+            });
           }
         },
 
