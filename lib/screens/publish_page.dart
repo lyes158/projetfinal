@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../models/objet.dart';
+import '../services/objets_data.dart';
 
 class PublishPage extends StatefulWidget {
   @override
@@ -9,14 +11,13 @@ class _PublishPageState extends State<PublishPage> {
   String categorie = 'Électronique';
   String statut = 'Perdu';
 
-  // Les contrôleurs des champs
   TextEditingController nomController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
   TextEditingController lieuController = TextEditingController();
   TextEditingController dateController = TextEditingController();
 
-  // Vérification des champs
-  void verifier() {
+  // Fonction pour publier un objet
+  void publier() {
     if (nomController.text.trim().isEmpty ||
         descriptionController.text.trim().isEmpty ||
         lieuController.text.trim().isEmpty ||
@@ -28,12 +29,28 @@ class _PublishPageState extends State<PublishPage> {
         ),
       );
     } else {
+      // Création du nouvel objet
+      Objet nouvelObjet = Objet(
+        nomController.text,
+        descriptionController.text,
+        categorie,
+        lieuController.text,
+        dateController.text,
+        statut,
+      );
+
+      // Ajouter l'objet dans la liste
+      objets.add(nouvelObjet);
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Tous les champs sont remplis'),
+          content: Text('Annonce publiée avec succès'),
           backgroundColor: Colors.green,
         ),
       );
+
+      // Retour à la page précédente
+      Navigator.pop(context);
     }
   }
 
@@ -164,7 +181,7 @@ class _PublishPageState extends State<PublishPage> {
               backgroundColor: Color(0xFF18796E),
               foregroundColor: Colors.white,
             ),
-            onPressed: verifier,
+            onPressed: publier,
             child: Text('Publier'),
           ),
         ],
