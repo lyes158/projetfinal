@@ -6,6 +6,14 @@ class Objet {
   String date;
   String statut;
 
-  Objet(this.nom, this.description, this.categorie,
-      this.lieu, this.date, this.statut);
+  bool favori = false;
+
+  Objet(
+    this.nom,
+    this.description,
+    this.categorie,
+    this.lieu,
+    this.date,
+    this.statut,
+  );
 }

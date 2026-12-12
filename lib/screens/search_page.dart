@@ -53,13 +53,29 @@ class _SearchPageState extends State<SearchPage> {
                     Icons.inventory_2,
                     color: Color(0xFF18796E),
                   ),
+
                   title: Text(objet.nom),
+
                   subtitle: Text(
                     objet.statut + ' - ' + objet.lieu,
                   ),
-                  trailing: Icon(Icons.arrow_forward_ios),
 
-                  // Ouvrir la page de détails
+                  // Bouton favoris
+                  trailing: IconButton(
+                    icon: Icon(
+                      objet.favori
+                          ? Icons.favorite
+                          : Icons.favorite_border,
+                      color: Colors.red,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        objet.favori = !objet.favori;
+                      });
+                    },
+                  ),
+
+                  // Ouvrir les détails
                   onTap: () {
                     Navigator.push(
                       context,
@@ -68,8 +84,9 @@ class _SearchPageState extends State<SearchPage> {
                             DetailPage(objet: objet),
                       ),
                     ).then((value) {
-                      // Actualiser la liste
-                      setState(() {});
+                      if (mounted) {
+                        setState(() {});
+                      }
                     });
                   },
                 ),
